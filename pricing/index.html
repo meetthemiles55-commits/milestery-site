@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Milestery</title>
+  <meta name="description" content="Try Virgin Atlantic free forever, or unlock Qatar Airways Qsuite, Qantas Oneworld, and Air France–KLM Flying Blue with the Milestery Founder's Pass." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316624A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23FBFAF7'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="../">Milestery</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../airlines/">Airlines</a>
+          <a href="../how-it-works/">How It Works</a>
+          <a href="../pricing/" class="active" aria-current="page">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install Free
+          </a>
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="nav-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <div class="mobile-drawer-inner">
+          <a href="../">Home</a>
+          <a href="../airlines/">Airlines</a>
+          <a href="../how-it-works/">How It Works</a>
+          <a href="../pricing/" class="active" aria-current="page">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Transparent Pricing</span>
+        <h1>Start free forever. Upgrade once a year.</h1>
+        <p class="lead">
+          No recurring auto-debit mandates or hidden monthly fees. Test Milestery locally on Virgin Atlantic first, and upgrade only if you need the full suite.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="pricing-grid">
+          <!-- Card 1: Free Forever -->
+          <div class="plan-card" data-reveal>
+            <div>
+              <div class="plan-kicker">Starter Module</div>
+              <div class="plan-title">Free Forever</div>
+              <div class="price-row">
+                <span class="price-figure">₹0</span>
+                <span class="price-period">no card required</span>
+              </div>
+              <ul class="check-list">
+                <li>Full Virgin Atlantic scanner (no airline login needed)</li>
+                <li>Full-year or Pick Months scan across any route</li>
+                <li>3-cabin comparison drawer (Economy, Premium, Upper Class)</li>
+                <li>100% local privacy inside your own Chrome browser</li>
+                <li>One-click Copy &amp; CSV spreadsheet export</li>
+              </ul>
+            </div>
+
+            <div class="plan-card-bottom">
+              <a
+                class="btn btn-outline btn-full"
+                href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Add to Chrome Free ↗
+              </a>
+              <p class="plan-disclosure">
+                Ready immediately after clicking <em>I Agree</em> in the extension popup.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Milestery Founder's Pass -->
+          <div class="plan-card plan-card--featured" id="pass-card" data-reveal>
+            <div>
+              <div class="plan-kicker" id="pass-card-kicker">Limited Launch Cohort</div>
+              <div class="plan-title" id="pass-card-title">Milestery Founder's Pass</div>
+              <div class="price-row">
+                <span class="price-figure" id="pass-card-price">₹1,499</span>
+                <span class="price-period">/ year</span>
+                <span class="price-anchor" id="pass-card-anchor" aria-label="Standard annual price ₹2,499">₹2,499</span>
+              </div>
+
+              <div class="founder-counter" id="founder-progress-wrap">
+                <div class="founder-progress-track" id="founder-progress-track" aria-hidden="true">
+                  <div class="founder-progress-fill" id="founder-progress-fill"></div>
+                </div>
+                <p class="founder-counter-text" id="founder-counter-text">
+                  Checking remaining Founder's Passes...
+                </p>
+              </div>
+
+              <ul class="check-list">
+                <li>All 4 airline scanners + every new airline added during your 12-month pass</li>
+                <li>Activate on up to 2 Chrome browsers (self-deactivate anytime)</li>
+                <li>Instant automated license key delivery by email</li>
+                <li>One-time annual pass — zero recurring auto-debit</li>
+              </ul>
+            </div>
+
+            <div class="plan-card-bottom">
+              <a class="btn btn-full" id="btn-buy-pass" href="../contact.html">
+                Get Founder's Pass — ₹1,499/yr
+              </a>
+              <p class="plan-disclosure">
+                Instant email key delivery · Non-refundable once activated (7-day refund only if unactivated — see <a href="../refund.html">Refund Policy</a>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Item Billing Reassurance Strip -->
+        <div class="reassurance-strip" data-reveal>
+          <div class="reassurance-item">
+            <h3>No auto-debit</h3>
+            <p>One-time annual checkout via UPI, cards, or netbanking. You decide whether to renew next year.</p>
+          </div>
+          <div class="reassurance-item">
+            <h3>Instant email delivery</h3>
+            <p>Your unique license key is dispatched automatically to your checkout email within seconds.</p>
+          </div>
+          <div class="reassurance-item">
+            <h3>Easy browser transfer</h3>
+            <p>Up to 2 Chrome installations active at once — deactivate an old laptop directly inside the popup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../airlines/">Airlines</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Conditions</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../contact.html">Contact Us</a>
+      </div>
+      <div class="footer-legal">
+        <strong>Milestery</strong> is an independent browser software tool operated by <strong>Meet Devmurari</strong>.<br />
+        Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
+        Disclaimer: Milestery is a standalone software utility and is not affiliated with, endorsed by, or partnered with any airline. We do not sell flight tickets or operate as a travel agency.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

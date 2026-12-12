@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Milestery</title>
+  <meta name="description" content="How Milestery works locally inside Chrome: 3-step setup, local-first privacy architecture diagram, and scanning best practices." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316624A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23FBFAF7'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="../">Milestery</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../airlines/">Airlines</a>
+          <a href="../how-it-works/" class="active" aria-current="page">How It Works</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install Free
+          </a>
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="nav-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <div class="mobile-drawer-inner">
+          <a href="../">Home</a>
+          <a href="../airlines/">Airlines</a>
+          <a href="../how-it-works/" class="active" aria-current="page">How It Works</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">How It Works</span>
+        <h1>Local-first scanning, without leaving your browser.</h1>
+        <p class="lead">
+          Milestery operates directly inside your active Chrome session so your airline logins and search routes never touch an external scraper server.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3-Step Onboarding Walkthrough -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="kicker">3-Step Setup</span>
+          <h2>From Chrome install to full-year award tables</h2>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step" data-reveal>
+            <span class="step-num">01 / INSTALL &amp; CONSENT</span>
+            <h3>Install &amp; Accept Locally</h3>
+            <p>
+              Add Milestery from the Chrome Web Store and click <em>I Agree</em> in the extension popup. The Virgin Atlantic scanner unlocks immediately with zero account creation.
+            </p>
+          </div>
+
+          <div class="workflow-step" data-reveal>
+            <span class="step-num">02 / SCAN INSIDE AIRLINE TABS</span>
+            <h3>Launch on Official Airline Pages</h3>
+            <p>
+              Open any supported airline reward search page in Chrome and click the floating Milestery panel to scan months, filter Saver availability, and export CSV.
+            </p>
+          </div>
+
+          <div class="workflow-step" data-reveal>
+            <span class="step-num">03 / UNLOCK ALL AIRLINES</span>
+            <h3>Activate with Your Pass Key</h3>
+            <p>
+              Paste your emailed Milestery Pass key into the extension popup to unlock Qatar Airways, Qantas · Oneworld, and Air France–KLM on up to 2 Chrome browsers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First Privacy Architecture Diagram -->
+    <section class="section section--alt" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="kicker">Privacy Architecture</span>
+          <h2 id="arch-heading">What stays on your machine vs. what verifies your Pass</h2>
+          <p>
+            Unlike cloud award tools that proxy your searches or store frequent-flyer credentials, Milestery separates local scanning from license validation.
+          </p>
+        </div>
+
+        <div class="arch-diagram" data-reveal>
+          <div class="arch-box arch-box--local">
+            <span class="arch-box-tag">100% Inside Your Chrome Browser</span>
+            <h3>Never Leaves Your Computer</h3>
+            <ul class="arch-list">
+              <li>Your airline sessions, usernames, passwords, and login cookies</li>
+              <li>Origin/destination routes, dates, and cabin preferences you search</li>
+              <li>Scanned award calendars, seat counts, taxes, and flight drawer data</li>
+              <li>Copied clipboard summaries and exported CSV spreadsheets</li>
+            </ul>
+          </div>
+
+          <div class="arch-bridge" aria-hidden="true">
+            <span class="arch-arrow">HTTPS Verify ⇄</span>
+            <span class="arch-arrow-sub">Only license key + random anonymous deviceId</span>
+          </div>
+
+          <div class="arch-box arch-box--server">
+            <span class="arch-box-tag">Pass Verification Only</span>
+            <h3>Minimal License Check</h3>
+            <ul class="arch-list">
+              <li>Your Milestery Annual Pass license key (for Pass holders only)</li>
+              <li>A randomly generated anonymous browser installation ID (<code>deviceId</code>)</li>
+              <li>Used strictly to validate your 12-month term and 2-browser limit</li>
+              <li>Virgin Atlantic free mode makes zero license-check calls without a key</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Practices -->
+    <section class="section">
+      <div class="container">
+        <div class="best-practices-card" data-reveal>
+          <span class="kicker">Best Practices</span>
+          <h2>Tips for smooth, fast scanning</h2>
+
+          <div class="best-practices-grid">
+            <div class="best-practice-item">
+              <h4>Use “Pick Months” on logged-in airlines</h4>
+              <p>
+                When scanning logged-in portals like Qatar Airways, targeting 2–4 specific travel months with <em>Pick Months</em> gives you fast results and keeps your airline browser session healthy.
+              </p>
+            </div>
+
+            <div class="best-practice-item">
+              <h4>Self-deactivate before switching laptops</h4>
+              <p>
+                Your Pass supports 2 active Chrome browsers at once. Moving to a new computer? Open the Milestery popup on your older browser and click deactivate to free the slot immediately.
+              </p>
+            </div>
+
+            <div class="best-practice-item">
+              <h4>Confirm final seats at airline checkout</h4>
+              <p>
+                Award inventory moves in real time. Always verify final points, carrier taxes, and fare rules on the airline's checkout page before transferring credit card points.
+              </p>
+            </div>
+
+            <div class="best-practice-item">
+              <h4>Export promising windows to CSV</h4>
+              <p>
+                Once you isolate Saver or Promo dates, export the calendar table to CSV so you can compare return dates and positioning flights offline.
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
+            <a
+              class="btn"
+              href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Install Free on Chrome ↗
+            </a>
+            <a class="btn btn-outline" href="../pricing/">View Pass Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../airlines/">Airlines</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Conditions</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../contact.html">Contact Us</a>
+      </div>
+      <div class="footer-legal">
+        <strong>Milestery</strong> is an independent browser software tool operated by <strong>Meet Devmurari</strong>.<br />
+        Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
+        Disclaimer: Milestery is a standalone software utility and is not affiliated with, endorsed by, or partnered with any airline. We do not sell flight tickets or operate as a travel agency.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

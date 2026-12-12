@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supported Airlines — Milestery</title>
+  <meta name="description" content="Explore Milestery's four airline award scanner modules: Virgin Atlantic (Free Forever), Qatar Airways Qsuite, Qantas & Oneworld, and Air France–KLM Flying Blue." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316624A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23FBFAF7'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="../">Milestery</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../airlines/" class="active" aria-current="page">Airlines</a>
+          <a href="../how-it-works/">How It Works</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install Free
+          </a>
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="nav-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <div class="mobile-drawer-inner">
+          <a href="../">Home</a>
+          <a href="../airlines/" class="active" aria-current="page">Airlines</a>
+          <a href="../how-it-works/">How It Works</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../faq/">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Airline Modules</span>
+        <h1>Four specialized scanners, built around real award rules.</h1>
+        <p class="lead">
+          Select an airline below to inspect its exact filters, flight drawer details, login requirements, and export tools inside Chrome.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Airline Spotlight -->
+    <section class="section">
+      <div class="container">
+        <div class="spotlight-tabs" role="tablist" aria-label="Select airline module">
+          <button type="button" class="spotlight-tab is-active" role="tab" aria-selected="true" data-spotlight-tab="virgin">
+            Virgin Atlantic
+          </button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" data-spotlight-tab="qatar">
+            Qatar Airways
+          </button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" data-spotlight-tab="qantas">
+            Qantas · Oneworld
+          </button>
+          <button type="button" class="spotlight-tab" role="tab" aria-selected="false" data-spotlight-tab="flyingblue">
+            Air France &amp; KLM
+          </button>
+        </div>
+
+        <div class="spotlight-stage" id="spotlight-stage" aria-live="polite">
+          <div class="spotlight-left">
+            <div class="spotlight-meta-row">
+              <span class="badge badge-free" id="spotlight-badge">Free Forever</span>
+              <span class="spotlight-program" id="spotlight-program">Virgin Atlantic Flying Club</span>
+            </div>
+            <h2 id="spotlight-title">Virgin Atlantic</h2>
+            <div class="spotlight-login-note" id="spotlight-login">
+              Airline login required: No — scans immediately after installing Chrome extension.
+            </div>
+            <ul class="spotlight-list" id="spotlight-list"></ul>
+          </div>
+
+          <div class="spotlight-right">
+            <!-- Screenshot drop-in slot: replace .spotlight-preview-box with real module screenshots anytime:
+            <img src="../assets/module-virgin.png" alt="Milestery Virgin Atlantic scanner screenshot" style="width:100%;border-radius:8px;border:1px solid var(--border-strong);" />
+            -->
+            <div class="spotlight-preview-box">
+              <div class="spotlight-preview-head">
+                <span id="spotlight-preview-head">Virgin Atlantic · Floating Panel</span>
+                <span>Local Panel</span>
+              </div>
+              <div class="spotlight-preview-content">
+                <div class="scanner-route-row">
+                  <span class="scanner-route" id="spotlight-preview-route">DEL → LHR · Full-Year Scan</span>
+                </div>
+                <div class="scanner-rows" id="spotlight-preview-rows">
+                  <div class="scanner-row">
+                    <div class="scanner-row-btn" style="cursor:default;">
+                      <div class="scanner-row-left">
+                        <span class="scanner-date">05 Nov · Economy Saver</span>
+                        <div class="scanner-badges"><span class="mini-badge mini-badge--green">SAVER</span></div>
+                      </div>
+                      <div class="scanner-row-right">
+                        <div class="scanner-pts">6,000 pts</div>
+                        <div class="scanner-tax">+ ₹8,150</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="spotlight-preview-drawer">
+                  <div class="spotlight-preview-drawer-title" id="spotlight-drawer-title">3-Cabin Comparison Drawer</div>
+                  <div id="spotlight-drawer-body" style="font-size:13px;color:var(--ink-secondary);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Comparison Matrix -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="kicker">At a Glance</span>
+          <h2>Module Comparison Matrix</h2>
+          <p>How all four Milestery airline scanners compare side by side.</p>
+        </div>
+
+        <div class="matrix-wrap" data-reveal>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Tier</th>
+                <th>Login Required</th>
+                <th>Scan Range</th>
+                <th>Key Filters</th>
+                <th>Flight Drawer</th>
+                <th>Export</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Virgin Atlantic</td>
+                <td><span class="badge badge-free">Free</span></td>
+                <td>No login needed</td>
+                <td>Full year or Pick Months</td>
+                <td>Upper Class / Premium / Economy toggle</td>
+                <td>3-cabin points &amp; taxes drawer</td>
+                <td>Copy &amp; CSV</td>
+              </tr>
+              <tr>
+                <td>Qatar Airways</td>
+                <td><span class="badge badge-pass">Pass</span></td>
+                <td>Yes (in your Chrome tab)</td>
+                <td>Full year or Pick Months</td>
+                <td>Saver &amp; Off-Peak filters</td>
+                <td>Live flight drawer + seat counts &amp; Qsuite badges</td>
+                <td>Copy &amp; CSV</td>
+              </tr>
+              <tr>
+                <td>Qantas · Oneworld</td>
+                <td><span class="badge badge-pass">Pass</span></td>
+                <td>No login needed</td>
+                <td>2, 3, 6 Months or Full Year</td>
+                <td>Excludes Classic Plus; Min/Max caps (skips Jetstar)</td>
+                <td>Multi-cabin points + carrier taxes</td>
+                <td>Copy &amp; CSV</td>
+              </tr>
+              <tr>
+                <td>Air France &amp; KLM</td>
+                <td><span class="badge badge-pass">Pass</span></td>
+                <td>Yes (in your Chrome tab)</td>
+                <td>Auto-Step Ahead (3 / 6 / 11 mo)</td>
+                <td>Promo Rewards filter &amp; Max Miles cap</td>
+                <td>Live monthly award capture view</td>
+                <td>Copy &amp; CSV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overview-cta-row" style="margin-top:28px;" data-reveal>
+          <a class="btn" href="../pricing/">Compare Free vs. Pass Pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../airlines/">Airlines</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Conditions</a>
+        <a href="../refund.html">Refund Policy</a>
+        <a href="../contact.html">Contact Us</a>
+      </div>
+      <div class="footer-legal">
+        <strong>Milestery</strong> is an independent browser software tool operated by <strong>Meet Devmurari</strong>.<br />
+        Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
+        Disclaimer: Milestery is a standalone software utility and is not affiliated with, endorsed by, or partnered with any airline. We do not sell flight tickets or operate as a travel agency.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

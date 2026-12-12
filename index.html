@@ -3,114 +3,324 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Milestery — Fast Award Seat Scanner for Chrome</title>
-  <meta name="description" content="Milestery is a privacy-first Chrome extension for filtering and scanning publicly displayed frequent-flyer award availability across supported airline websites." />
+  <title>Milestery — Local-First Airline Award Scanner for Chrome</title>
+  <meta name="description" content="Find Saver award seats across a full year — 100% locally in Chrome. Scan Virgin Atlantic free forever, or unlock Qatar Airways Qsuite, Qantas Oneworld, and Air France–KLM Flying Blue." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316624A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23FBFAF7'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">M</span>
-        <span>Milestery</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html" class="active">Overview</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="refund.html">Refunds</a>
-      </nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="./">Milestery</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="./" class="active" aria-current="page">Home</a>
+          <a href="airlines/">Airlines</a>
+          <a href="how-it-works/">How It Works</a>
+          <a href="pricing/">Pricing</a>
+          <a href="faq/">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install Free
+          </a>
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="nav-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <div class="mobile-drawer-inner">
+          <a href="./" class="active" aria-current="page">Home</a>
+          <a href="airlines/">Airlines</a>
+          <a href="how-it-works/">How It Works</a>
+          <a href="pricing/">Pricing</a>
+          <a href="faq/">FAQ</a>
+        </div>
+      </div>
     </div>
   </header>
+
   <main>
-    <div class="container">
-      <span class="eyebrow">Chrome Browser Extension</span>
-      <h1>View airline award availability faster, right inside your browser.</h1>
-      <p class="lead">
-        Milestery is a lightweight Chrome extension that helps frequent flyers filter, sort, and export publicly displayed reward-seat calendars across supported airline websites — running 100% locally in your own browser session.
-      </p>
-
-      <div class="card">
-        <h3>Supported Airline Portals</h3>
-        <p style="margin-bottom: 8px; font-size: 14.5px;">
-          Milestery adds a clean floating scanner panel directly on official airline reward search pages so you can filter saver fares, compare lowest points, and export dates to CSV.
-        </p>
-        <div class="airline-pills">
-          <span class="airline-pill">Qatar Airways</span>
-          <span class="airline-pill">Virgin Atlantic</span>
-          <span class="airline-pill">Air France / KLM (Flying Blue)</span>
-          <span class="airline-pill">Qantas Airways</span>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="feature-card">
-          <h3>Local-First &amp; Private</h3>
-          <p>Runs directly in your Chrome browser. Milestery never asks for, stores, or transmits your airline usernames, passwords, or payment card details.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Instant Filtering &amp; Sorting</h3>
-          <p>Filter by saver/classic availability, set a maximum points cap, and sort months of reward dates by lowest points in one click.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Copy &amp; CSV Export</h3>
-          <p>Export scanned dates, points, taxes, and cabin classes straight to your clipboard or a clean CSV spreadsheet for trip planning.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Simple License Key Access</h3>
-          <p>No account bloat. Purchase an Annual Pass, receive your license key by email, and activate Milestery on up to 2 Chrome browsers.</p>
-        </div>
-      </div>
-
-      <section id="pricing">
-        <h2>Simple Annual Pricing</h2>
-        <div class="pricing-card">
+    <!-- Split 2-Column Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-split">
           <div>
-            <h3>Milestery Annual Pass</h3>
-            <div class="price-figure">₹1,999 <span class="price-period">/ year (one-time annual pass)</span></div>
-            <ul class="check-list">
-              <li>Full access to all supported airline reward scanners</li>
-              <li>Activate on up to 2 Chrome browsers (easy deactivation anytime)</li>
-              <li>Free extension updates for 12 months from activation</li>
-              <li>No recurring auto-debit — renew only if you choose to</li>
-            </ul>
+            <div class="status-pill" id="hero-status-pill" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-status-text">FOUNDER'S PASS · Loading spots...</span>
+            </div>
+
+            <h1>Find Saver award seats across a full year — 100% locally in Chrome.</h1>
+
+            <p class="lead">
+              Milestery scans live award calendars directly inside your own Chrome browser with zero airline logins shared and zero phantom cached seats. Virgin Atlantic is free forever; Milestery Pass unlocks Qatar Airways (Qsuite), Qantas · Oneworld/Emirates, and Air France–KLM Flying Blue.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="btn"
+                href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try Virgin Atlantic Free on Chrome ↗
+              </a>
+              <a class="btn btn-outline" id="hero-price-cta" href="pricing/">
+                See Pricing — ₹1,499/yr
+              </a>
+            </div>
+
+            <p class="hero-trust">
+              Runs 100% locally · No airline passwords · One-time pass (no auto-debit)
+            </p>
           </div>
-          <div>
-            <a class="btn" href="contact.html">Get Support / Access</a>
-            <p style="font-size: 12px; color: var(--ink-muted); margin-top: 8px; margin-bottom: 0; text-align: center;">
-              Instant email key delivery on purchase
+
+          <!-- Animated Interactive Scanner Mockup Card -->
+          <div class="scanner-mockup" id="hero-scanner-mockup" aria-label="Interactive Milestery Chrome scanner preview">
+            <div class="scanner-topbar">
+              <div class="scanner-brand">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Milestery Panel</span>
+              </div>
+              <span class="scanner-live-tag">Local Chrome Session</span>
+            </div>
+
+            <div class="scanner-switcher" role="tablist" aria-label="Preview airline module">
+              <button type="button" class="scanner-tab is-active" role="tab" aria-selected="true" data-mockup-tab="qatar">Qatar</button>
+              <button type="button" class="scanner-tab" role="tab" aria-selected="false" data-mockup-tab="virgin">Virgin</button>
+              <button type="button" class="scanner-tab" role="tab" aria-selected="false" data-mockup-tab="qantas">Qantas</button>
+              <button type="button" class="scanner-tab" role="tab" aria-selected="false" data-mockup-tab="flyingblue">Flying Blue</button>
+            </div>
+
+            <div class="scanner-body" id="scanner-mockup-body">
+              <div class="scanner-route-row">
+                <span class="scanner-route" id="scanner-route">DOH → LHR · Privilege Club</span>
+              </div>
+              <div class="scanner-chips" id="scanner-chips"></div>
+              <div class="scanner-rows" id="scanner-rows"></div>
+            </div>
+
+            <div class="scanner-footer">
+              <span id="scanner-footer-left">Qatar Airways · Live Session</span>
+              <span id="scanner-footer-right">Click row for seat drawer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Editorial Contrast Strip -->
+    <section class="contrast-strip" aria-labelledby="contrast-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="kicker">Local-First Architecture</span>
+          <h2 id="contrast-heading">Why local-first beats high-cost cached award tools.</h2>
+          <p>
+            Instead of paying premium subscriptions to browse days-old scraped databases, Milestery runs inside the airline tab you already have open.
+          </p>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="contrast-col" data-reveal>
+            <span class="contrast-num">01 / LIVE DATA</span>
+            <h3>Live Airline Data, Zero Phantom Cache</h3>
+            <p>
+              Scans your live browser session directly instead of stale scraped databases — so the Saver seats you find actually exist when you click to book.
+            </p>
+          </div>
+          <div class="contrast-col" data-reveal>
+            <span class="contrast-num">02 / PRIVACY</span>
+            <h3>Zero Credentials Shared</h3>
+            <p>
+              Your airline logins, session cookies, and search routes never leave your computer. Nothing is proxied through remote scraper servers.
+            </p>
+          </div>
+          <div class="contrast-col" data-reveal>
+            <span class="contrast-num">03 / HONEST VALUE</span>
+            <h3>Fair Annual Pass, No Subscription Traps</h3>
+            <p>
+              A fraction of the price of high-cost recurring award platforms, with zero automatic renewals.
             </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="about">
-        <h2>About Milestery</h2>
-        <p>
-          Milestery is an independent software product created and operated by <strong>Meet Devmurari</strong> in India. We build privacy-first browser productivity utilities for frequent-flyer enthusiasts who prefer researching award charts directly on airline websites.
-        </p>
-        <div class="notice">
-          <strong>Important Notice:</strong> Milestery is strictly a browser software utility (SaaS extension). We do not sell airline tickets, book flights, issue travel itineraries, or act as a travel agency. All bookings are made directly by users on the respective airline's official website.
+    <!-- 60-Second Walkthrough Video Section -->
+    <section class="section" id="walkthrough" aria-label="60-second walkthrough">
+      <div class="container">
+        <div class="walkthrough-frame" data-reveal>
+          <div class="walkthrough-topbar">
+            <span>Product Walkthrough · 60 Seconds</span>
+            <span>Runs Inside Desktop Chrome</span>
+          </div>
+          <div class="walkthrough-stage" id="walkthrough-stage">
+            <div class="walkthrough-placeholder">
+              <div class="walkthrough-placeholder-copy">
+                <span class="kicker">Live Demo Preview</span>
+                <h2>60-Second Live Walkthrough — Coming Soon</h2>
+                <p>
+                  See how Milestery overlays official airline reward pages, scans full-year calendars locally inside Chrome, and exports clean CSV tables.
+                </p>
+                <ul class="walkthrough-chapters">
+                  <li>
+                    <span class="chapter-time">0:00</span>
+                    <div>
+                      <span class="chapter-title">Virgin 6k scan</span>
+                      Full-year Economy &amp; Upper Class scan without signing into an airline account.
+                    </div>
+                  </li>
+                  <li>
+                    <span class="chapter-time">0:22</span>
+                    <div>
+                      <span class="chapter-title">Qatar Qsuite seat drawer</span>
+                      Saver &amp; Off-Peak filtering with click-to-expand seat counts and Qsuite badges.
+                    </div>
+                  </li>
+                  <li>
+                    <span class="chapter-time">0:42</span>
+                    <div>
+                      <span class="chapter-title">Qantas Classic Business filter</span>
+                      Removing inflated Classic Plus fares and capping points to skip Jetstar Business.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="walkthrough-visual" aria-hidden="true">
+                <div class="play-badge">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+                  </svg>
+                </div>
+                <div class="walkthrough-visual-caption">16:9 Walkthrough Frame · Video Queued</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <!-- 4-Airline Quick Overview Strip -->
+    <section class="section section--alt" aria-labelledby="airlines-overview-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="kicker">Supported Airlines</span>
+          <h2 id="airlines-overview-heading">Four specialized airline scanners in one extension</h2>
+          <p>
+            Each module is tailored to that program's real redemption rules, cabin drawers, and saver fare filters.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-card" data-reveal>
+            <div class="overview-card-head">
+              <h3>Virgin Atlantic</h3>
+              <span class="badge badge-free">Free</span>
+            </div>
+            <p>Zero login required. Full-year or Pick Months scan, 3-cabin drawer, Copy &amp; CSV export.</p>
+          </article>
+
+          <article class="overview-card" data-reveal>
+            <div class="overview-card-head">
+              <h3>Qatar Airways</h3>
+              <span class="badge badge-pass">Pass</span>
+            </div>
+            <p>Full-year Privilege Club Avios scan with Saver, Off-Peak, exact seat counts &amp; Qsuite badges.</p>
+          </article>
+
+          <article class="overview-card" data-reveal>
+            <div class="overview-card-head">
+              <h3>Qantas · Oneworld</h3>
+              <span class="badge badge-pass">Pass</span>
+            </div>
+            <p>Scans Qantas, Emirates &amp; Oneworld partners while filtering Classic Plus and Jetstar caps.</p>
+          </article>
+
+          <article class="overview-card" data-reveal>
+            <div class="overview-card-head">
+              <h3>Air France &amp; KLM</h3>
+              <span class="badge badge-pass">Pass</span>
+            </div>
+            <p>Live Flying Blue capture with Auto-Step Ahead (3/6/11 months), Promo Rewards &amp; Max Miles.</p>
+          </article>
+        </div>
+
+        <div class="overview-cta-row" data-reveal>
+          <a class="text-link" href="airlines/">Explore all airline modules →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <section class="section">
+      <div class="container">
+        <div class="closing-cta" data-reveal>
+          <div>
+            <span class="kicker">Ready in Chrome</span>
+            <h2>Start scanning Virgin Atlantic free in 30 seconds.</h2>
+            <p>
+              Test Milestery's speed and local-first privacy right away — upgrade only if you want Qatar Airways, Qantas · Oneworld, and Flying Blue.
+            </p>
+          </div>
+          <div class="closing-cta-actions">
+            <a
+              class="btn"
+              href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Install Free on Chrome ↗
+            </a>
+            <a class="btn btn-outline" href="pricing/">View Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <div class="container footer-inner">
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#pricing">Pricing</a>
+        <a href="./">Home</a>
+        <a href="airlines/">Airlines</a>
+        <a href="how-it-works/">How It Works</a>
+        <a href="pricing/">Pricing</a>
+        <a href="faq/">FAQ</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="refund.html">Refund &amp; Cancellation Policy</a>
+        <a href="refund.html">Refund Policy</a>
         <a href="contact.html">Contact Us</a>
       </div>
       <div class="footer-legal">
         <strong>Milestery</strong> is an independent browser software tool operated by <strong>Meet Devmurari</strong>.<br />
-        Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
+        Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
         Disclaimer: Milestery is a standalone software utility and is not affiliated with, endorsed by, or partnered with any airline. We do not sell flight tickets or operate as a travel agency.
       </div>
     </div>
   </footer>
+
+  <script src="main.js" defer></script>
 </body>
 </html>
