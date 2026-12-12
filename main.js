@@ -1,9 +1,11 @@
-const FOUNDER_CHECKOUT_URL = "contact.html"; // Replace with Cashfree Founder Payment Form URL once approved
-const STANDARD_CHECKOUT_URL = "contact.html"; // Replace with Cashfree Standard Payment Form URL once approved
+const FOUNDER_CHECKOUT_URL = "/contact"; // Replace with Cashfree Founder Payment Form URL once approved
+const STANDARD_CHECKOUT_URL = "/contact"; // Replace with Cashfree Standard Payment Form URL once approved
 const YOUTUBE_VIDEO_ID = ""; // Paste YouTube video ID (e.g. "dQw4w9WgXcQ") to embed the 60-second walkthrough
 
 const PASS_STATS_URL = "https://nlzywxazddndmjgrplle.supabase.co/functions/v1/pass-stats";
 const REF_STORAGE_KEY = "milestery_ref";
+const REF_LOCAL_KEY = "milestery_ref_v1";
+const REF_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
 function sanitizeRef(raw) {
   if (typeof raw !== "string") return "";
@@ -15,9 +17,40 @@ function getCreatorRef() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = sanitizeRef(params.get("ref") || params.get("utm_source") || "");
     if (fromUrl) {
-      sessionStorage.setItem(REF_STORAGE_KEY, fromUrl);
+      try {
+        localStorage.setItem(REF_LOCAL_KEY, JSON.stringify({ ref: fromUrl, savedAt: Date.now() }));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+      try {
+        sessionStorage.setItem(REF_STORAGE_KEY, fromUrl);
+      } catch {
+        // Ignore storage errors
+      }
       return fromUrl;
     }
+
+    try {
+      const rawStored = localStorage.getItem(REF_LOCAL_KEY);
+      if (rawStored) {
+        const parsed = JSON.parse(rawStored);
+        const storedRef = sanitizeRef(parsed && parsed.ref);
+        const savedAt = Number(parsed && parsed.savedAt);
+        const age = Date.now() - savedAt;
+        if (storedRef && Number.isFinite(savedAt) && age >= 0 && age < REF_TTL_MS) {
+          try {
+            sessionStorage.setItem(REF_STORAGE_KEY, storedRef);
+          } catch {
+            // Ignore storage errors
+          }
+          return storedRef;
+        }
+        localStorage.removeItem(REF_LOCAL_KEY);
+      }
+    } catch {
+      // Ignore invalid JSON or storage errors
+    }
+
     return sanitizeRef(sessionStorage.getItem(REF_STORAGE_KEY) || "");
   } catch {
     return "";
@@ -40,8 +73,10 @@ function resolveRelativeFallback(target) {
 }
 
 function buildCheckoutUrl(baseUrl, ref) {
-  if (typeof baseUrl !== "string" || !baseUrl) return resolveRelativeFallback("contact.html");
-  if (!baseUrl.startsWith("https://")) return resolveRelativeFallback(baseUrl);
+  if (typeof baseUrl !== "string" || !baseUrl) return "/contact";
+  if (!baseUrl.startsWith("https://")) {
+    return baseUrl.startsWith("/") ? baseUrl : resolveRelativeFallback(baseUrl);
+  }
   if (!ref) return baseUrl;
 
   try {
