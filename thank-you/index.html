@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Payment Confirmed — Milestery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #FBFAF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F4F1EA;
+      --border: #E7E2D9;
+      --border-strong: #D5CEC1;
+      --ink: #262219;
+      --muted: #5B5548;
+      --subtle: #7A7263;
+      --accent: #16624A;
+      --accent-hover: #114E3B;
+      --accent-soft: #E9F1EC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--accent); }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .step:first-of-type { border-top: none; padding-top: 0; }
+    .step:last-of-type { padding-bottom: 0; }
+    .step-num {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .step p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14.5px;
+      padding: 12px 18px;
+      border-radius: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .note {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .note strong { color: var(--ink); }
+    .note a { color: var(--accent); font-weight: 500; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    @media (max-width: 560px) {
+      h1 { font-size: 28px; }
+      .actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="mark">M</span>
+        <span>Milestery</span>
+      </a>
+      <a class="nav-link" href="/how-it-works/">How It Works</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status-pill"><span class="status-dot"></span>Payment Confirmed</div>
+    <h1>Your Milestery Pass is on its way.</h1>
+    <p class="lead">
+      We just emailed your personal <strong>MILE-</strong> license key from
+      <strong>hello@milestery.com</strong>. Follow the 3 quick steps below to start scanning.
+    </p>
+
+    <section class="card">
+      <h2 class="card-title">Activate in 60 seconds</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Install the Chrome extension</h3>
+          <p>Add Milestery Award Saver Finder from the official Chrome Web Store (skip if already installed).</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Copy your license key from email</h3>
+          <p>Open the email titled <em>Your Milestery Award Saver Finder License Key</em> and copy your <code>MILE-XXXX-XXXX-XXXX</code> code.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Paste into the Milestery toolbar icon</h3>
+          <p>Click the green <strong>M</strong> icon in Chrome, accept the local-privacy notice, paste your key, and click <strong>Activate Pass</strong>.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn-primary"
+          href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Install Milestery on Chrome →</a>
+        <a class="btn-secondary" href="/how-it-works/">View Airline Setup Guide</a>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Don't see the email after 2 minutes?</strong> Check your <em>Spam</em> or <em>Promotions</em> tab, or email
+      <a href="mailto:hello@milestery.com">hello@milestery.com</a> with your payment receipt and we'll resend your key right away.
+      <br /><br />
+      <strong>Renewing an existing pass?</strong> Your same key has already been extended by 1 year automatically — no action needed in Chrome.
+    </div>
+
+    <footer>
+      Milestery · Non-recurring 1-year pass · Valid on up to 2 Chrome browsers
+    </footer>
+  </main>
+</body>
+</html>
