@@ -1,5 +1,5 @@
-const FOUNDER_CHECKOUT_URL = "/contact"; // Replace with Cashfree Founder Payment Form URL once approved
-const STANDARD_CHECKOUT_URL = "/contact"; // Replace with Cashfree Standard Payment Form URL once approved
+const FOUNDER_CHECKOUT_URL = "https://payments.cashfree.com/forms/milestery-founder";
+const STANDARD_CHECKOUT_URL = "https://payments.cashfree.com/forms/milestery-annual";
 const YOUTUBE_VIDEO_ID = ""; // Paste YouTube video ID (e.g. "dQw4w9WgXcQ") to embed the 60-second walkthrough
 
 const PASS_STATS_URL = "https://nlzywxazddndmjgrplle.supabase.co/functions/v1/pass-stats";
