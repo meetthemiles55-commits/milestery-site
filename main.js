@@ -1,6 +1,6 @@
 const FOUNDER_CHECKOUT_URL = "https://payments.cashfree.com/forms/milestery-founder";
 const STANDARD_CHECKOUT_URL = "https://payments.cashfree.com/forms/milestery-annual";
-const YOUTUBE_VIDEO_ID = ""; // Paste YouTube video ID (e.g. "dQw4w9WgXcQ") to embed the 60-second walkthrough
+const YOUTUBE_VIDEO_ID = "6Rb-VeYKbAw";
 
 const PASS_STATS_URL = "https://nlzywxazddndmjgrplle.supabase.co/functions/v1/pass-stats";
 const REF_STORAGE_KEY = "milestery_ref";
@@ -148,7 +148,7 @@ function initScrollReveal() {
   nodes.forEach((el) => observer.observe(el));
 }
 
-/* 60-Second YouTube Walkthrough Embed */
+/* Milestery Live Walkthrough Embed */
 function initWalkthroughVideo() {
   const videoId = typeof YOUTUBE_VIDEO_ID === "string" ? YOUTUBE_VIDEO_ID.trim() : "";
   if (!videoId) return;
