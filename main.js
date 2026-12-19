@@ -272,12 +272,12 @@ const HERO_MOCKUP_DATA = {
   flyingblue: {
     route: "BOM → CDG / AMS · Flying Blue",
     chips: [
-      { label: "Auto-Step: 6 mo", highlight: true },
-      { label: "Promo Rewards", highlight: true },
-      { label: "Max 60k" }
+      { label: "Full-Year / Pick Months", highlight: true },
+      { label: "Promo Badges", highlight: true },
+      { label: "Max 60k / pax" }
     ],
-    footerLeft: "Air France & KLM · Live Capture",
-    footerRight: "Export CSV",
+    footerLeft: "Air France & KLM · Direct Full-Year & Pick Months",
+    footerRight: "Lowest First · CSV",
     rows: [
       {
         date: "Tue, 02 Dec",
@@ -508,12 +508,12 @@ const AIRLINE_SPOTLIGHT = {
     badgeClass: "badge badge-pass",
     program: "Qantas Frequent Flyer · Oneworld & Emirates",
     title: "Qantas · Oneworld",
-    loginNote: "Airline login required: No — scans 2, 3, 6 Months or Full Year directly inside Chrome.",
+    loginNote: "Airline login required: No — scans Full Year or Pick Months directly inside Chrome.",
     capabilities: [
-      "Scans Qantas, Emirates, and Oneworld partner reward inventory in one calendar.",
-      "Automatically filters out inflated Classic Plus fares to isolate true Classic Rewards.",
+      "Scans Qantas, Emirates, JAL, Cathay, and Oneworld partner reward inventory in one calendar.",
+      "Classic Only filter excludes inflated Classic Plus fares to isolate true Classic Rewards.",
       "Optional Min and Max points caps to skip unwanted Jetstar Business hops.",
-      "Multi-cabin view displaying Economy, Premium, Business, and First points + taxes.",
+      "Fast click-to-expand operating airline details with 30-minute local caching, plus multi-cabin points & taxes.",
       "Instant Copy and CSV export for partner itinerary tracking."
     ],
     previewHeader: "Qantas · Oneworld Panel",
@@ -522,8 +522,8 @@ const AIRLINE_SPOTLIGHT = {
       { date: "21 Nov · QF 68 Direct", badge: "Classic", pts: "68,400 pts", tax: "+ AUD 218" },
       { date: "23 Nov · Partner Oneworld", badge: "Business", pts: "72,000 pts", tax: "+ AUD 295" }
     ],
-    drawerTitle: "Partner & Tax Breakdown",
-    drawerBody: "Classic Plus excluded · Min 50k / Max 110k cap active (Jetstar Business filtered out)"
+    drawerTitle: "Operating Airline Details · 30-min Cache",
+    drawerBody: "Classic Only · Min 50k / Max 110k cap (Jetstar Business skipped) · Qantas, Emirates, JAL, Cathay & Oneworld"
   },
   flyingblue: {
     badgeText: "Milestery Pass",
@@ -532,20 +532,20 @@ const AIRLINE_SPOTLIGHT = {
     title: "Air France & KLM",
     loginNote: "Airline login required: Yes — sign into Air France or KLM inside Chrome.",
     capabilities: [
-      "Live monthly award capture directly on the official Flying Blue search page.",
-      "Auto-Step Ahead automatically steps through 3, 6, or 11 months hands-free.",
-      "Promo Rewards filter isolates monthly discounted Flying Blue redemptions.",
-      "Custom Max Miles cap hides dynamic high-mile fares as results stream in.",
-      "One-click clipboard Copy and CSV export."
+      "Fast direct Full-Year (12 months) or Pick Months calendar scanning inside Chrome.",
+      "Custom From/To route search, instant route swap, cabin & passenger (1–4 pax) controls.",
+      "Max Miles / Pax cap, Lowest Only & Lowest First sorting, and automatic Promo Reward badges.",
+      "Built-in rate-limit cooldown guard to keep your airline session running smoothly.",
+      "One-click Copy and CSV export."
     ],
-    previewHeader: "Flying Blue · Live Capture",
-    previewRoute: "BOM → CDG / AMS · Auto-Step 6 Months",
+    previewHeader: "Flying Blue · Direct Full-Year & Pick Months",
+    previewRoute: "BOM → CDG / AMS · Direct Full-Year & Pick Months",
     previewRows: [
       { date: "02 Dec · AF 217 Business", badge: "Promo", pts: "45,000 mi", tax: "+ €194" },
       { date: "06 Dec · KL 878 Premium", badge: "Saver", pts: "30,000 mi", tax: "+ €142" }
     ],
-    drawerTitle: "Auto-Step Capture Status",
-    drawerBody: "Auto-Step Ahead: 6 months scanned · Promo Rewards filter ON · Max Miles cap: 60,000"
+    drawerTitle: "Scanner Controls & Promo Badges",
+    drawerBody: "1–4 pax · Max 60,000 mi/pax · Lowest Only & Lowest First · Rate-limit cooldown guard ON"
   }
 };
 
