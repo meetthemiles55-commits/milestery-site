@@ -1,238 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How It Works — Milestery</title>
-  <meta name="description" content="How Milestery works locally inside Chrome: 3-step setup, local-first privacy architecture diagram, and scanning best practices." />
-  <link rel="canonical" href="https://milestery.com/how-it-works/" />
-  <meta property="og:site_name" content="Milestery" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="How It Works — Milestery" />
-  <meta property="og:description" content="How Milestery works locally inside Chrome: 3-step setup, local-first privacy architecture diagram, and scanning best practices." />
-  <meta property="og:url" content="https://milestery.com/how-it-works/" />
-  <meta property="og:image" content="https://milestery.com/favicon-128.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png" />
-  <link rel="apple-touch-icon" sizes="128x128" href="/favicon-128.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-</head>
-<body>
-  <header>
-    <div class="container">
-      <div class="nav-inner">
-        <a class="brand" href="../">Milestery</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works — Milestery - Saver Award Scanner</title>
+    <meta
+      name="description"
+      content="See how Milestery scans live award calendars locally inside your Chrome tab, with a clear boundary between what stays on your computer and the minimal paid license check."
+    />
+    <link rel="canonical" href="https://milestery.com/how-it-works/" />
+    <meta property="og:site_name" content="Milestery" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How It Works — Milestery - Saver Award Scanner" />
+    <meta property="og:description" content="How Milestery works locally inside Chrome: 3-step setup, local-first privacy architecture, and scanning best practices." />
+    <meta property="og:url" content="https://milestery.com/how-it-works/" />
+    <meta property="og:image" content="https://milestery.com/favicon-128.png" />
+    <meta name="theme-color" content="#FBFAF7" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/favicon-128.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/main-B2cSo2aU.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-BoYYhemA.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" id="site-header">
+  <div class="header-capsule" id="header-capsule">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="rail-frame header-inner">
+      <a class="brand" href="/" aria-label="Milestery home">
+        <span>Milestery</span>
+      </a>
 
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="../">Home</a>
-          <a href="../airlines/">Airlines</a>
-          <a href="../how-it-works/" class="active" aria-current="page">How It Works</a>
-          <a href="../pricing/">Pricing</a>
-          <a href="../faq/">FAQ</a>
-        </nav>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link " href="/">Home</a>
+        <a class="nav-link " href="/airlines/">Airlines</a>
+        <a class="nav-link is-active" href="/how-it-works/">How It Works</a>
+        <a class="nav-link " href="/pricing/">Pricing</a>
+        <a class="nav-link " href="/faq/">FAQ</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </nav>
 
-        <div class="nav-actions">
-          <a
-            class="nav-cta"
-            href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Install Free
-          </a>
-          <button
-            type="button"
-            class="nav-menu-btn"
-            id="nav-menu-btn"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
-      </div>
+      <div class="header-actions">
+        <a
+          class="btn btn--primary btn--sm header-cta"
+          href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Install Free</span>
+          <svg class="arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5 11.5 4.5m0 0H6m5.5 0V10" />
+          </svg>
+        </a>
 
-      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-        <div class="mobile-drawer-inner">
-          <a href="../">Home</a>
-          <a href="../airlines/">Airlines</a>
-          <a href="../how-it-works/" class="active" aria-current="page">How It Works</a>
-          <a href="../pricing/">Pricing</a>
-          <a href="../faq/">FAQ</a>
-        </div>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M2.5 5h13M2.5 9h13M2.5 13h13" />
+          </svg>
+        </button>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="page-header">
-      <div class="container">
-        <span class="eyebrow">How It Works</span>
-        <h1>Local-first scanning, without leaving your browser.</h1>
-        <p class="lead">
-          Milestery operates directly inside your active Chrome session so your airline logins and search routes never touch an external scraper server.
-        </p>
-      </div>
-    </section>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer__links">
+      <a href="/">Home</a>
+      <a href="/airlines/">Airlines</a>
+      <a href="/how-it-works/">How It Works</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <a
+      class="btn btn--primary"
+      style="width: 100%"
+      href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Install Free on Chrome ↗
+    </a>
+  </div>
+</header>
 
-    <!-- 3-Step Onboarding Walkthrough -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="kicker">3-Step Setup</span>
-          <h2>From Chrome install to full-year award tables</h2>
+
+    <main id="main-content">
+      <section class="band page-hero">
+        <div class="ambient-aviation ambient-aviation--sub" aria-hidden="true">
+          <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" fill="none">
+            <circle cx="1180" cy="120" r="190" stroke="#16624A" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 7" />
+            <circle cx="1180" cy="120" r="320" stroke="#262219" stroke-opacity="0.04" stroke-width="1" />
+            <path d="M 540 380 Q 940 40 1420 180" stroke="#16624A" stroke-opacity="0.075" stroke-width="1.2" stroke-dasharray="5 8" />
+          </svg>
         </div>
-
-        <div class="workflow-grid">
-          <div class="workflow-step" data-reveal>
-            <span class="step-num">01 / INSTALL &amp; CONSENT</span>
-            <h3>Install &amp; Accept Locally</h3>
-            <p>
-              Add Milestery from the Chrome Web Store and click <em>I Agree</em> in the extension popup. The Virgin Atlantic scanner unlocks immediately with zero account creation.
-            </p>
-          </div>
-
-          <div class="workflow-step" data-reveal>
-            <span class="step-num">02 / SCAN INSIDE AIRLINE TABS</span>
-            <h3>Launch on Official Airline Pages</h3>
-            <p>
-              Open any supported airline reward search page in Chrome and click the floating Milestery panel to scan months, filter Saver availability, and export CSV.
-            </p>
-          </div>
-
-          <div class="workflow-step" data-reveal>
-            <span class="step-num">03 / UNLOCK ALL AIRLINES</span>
-            <h3>Activate with Your Pass Key</h3>
-            <p>
-              Paste your emailed Milestery Pass key into the extension popup to unlock Qatar Airways, Qantas · Oneworld, and Air France–KLM on up to 2 Chrome browsers.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Local-First Privacy Architecture Diagram -->
-    <section class="section section--alt" aria-labelledby="arch-heading">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="kicker">Privacy Architecture</span>
-          <h2 id="arch-heading">What stays on your machine vs. what verifies your Pass</h2>
-          <p>
-            Unlike cloud award tools that proxy your searches or store frequent-flyer credentials, Milestery separates local scanning from license validation.
+        <div class="rail-frame page-hero__frame">
+          <span class="eyebrow hero-stagger hero-stagger--1"><span class="eyebrow-dot"></span>How It Works</span>
+          <h1 class="page-title hero-stagger hero-stagger--2">
+            Three calm steps from install to <em>booked Saver seat.</em>
+          </h1>
+          <p class="section-lead hero-stagger hero-stagger--3">
+            No proxy servers, no saved airline logins, no background scraping. Milestery lives directly in your desktop Chrome side panel beside the airline tab you already opened.
           </p>
         </div>
+      </section>
 
-        <div class="arch-diagram" data-reveal>
-          <div class="arch-box arch-box--local">
-            <span class="arch-box-tag">100% Inside Your Chrome Browser</span>
-            <h3>Never Leaves Your Computer</h3>
-            <ul class="arch-list">
-              <li>Your airline sessions, usernames, passwords, and login cookies</li>
-              <li>Origin/destination routes, dates, and cabin preferences you search</li>
-              <li>Scanned award calendars, seat counts, taxes, and flight drawer data</li>
-              <li>Copied clipboard summaries and exported CSV spreadsheets</li>
-            </ul>
+      <section class="band band--surface">
+        <div class="rail-frame section-frame">
+          <div class="steps-timeline reveal">
+            <div class="steps-rail" aria-hidden="true">
+              <span class="steps-rail__pulse"></span>
+            </div>
+            <div class="steps-grid stagger-grid">
+              <article class="step-cell" data-spotlight>
+                <div class="step-marker-row">
+                  <span class="step-marker" aria-hidden="true">01</span>
+                  <span class="step-idx">[ 01 ] INSTALL &amp; CONSENT</span>
+                </div>
+                <h2 class="step-title">Add Milestery to desktop Chrome</h2>
+                <p class="step-copy">
+                  Install in one click from the Chrome Web Store. Review the local-first consent note and open the side panel directly alongside your tabs.
+                </p>
+              </article>
+              <article class="step-cell" data-spotlight>
+                <div class="step-marker-row">
+                  <span class="step-marker" aria-hidden="true">02</span>
+                  <span class="step-idx">[ 02 ] SCAN INSIDE TABS</span>
+                </div>
+                <h2 class="step-title">Run live calendar sweeps</h2>
+                <p class="step-copy">
+                  Open a supported airline site, pick your route and cabins, and choose Full Year or Pick Months. Virgin Atlantic and Qantas work with zero login.
+                </p>
+              </article>
+              <article class="step-cell" data-spotlight>
+                <div class="step-marker-row">
+                  <span class="step-marker" aria-hidden="true">03</span>
+                  <span class="step-idx">[ 03 ] UNLOCK ALL AIRLINES</span>
+                </div>
+                <h2 class="step-title">Add Founder’s Pass anytime</h2>
+                <p class="step-copy">
+                  Happy with the speed on Virgin Atlantic? Paste your license key to unlock Qatar Airways, Qantas · Oneworld, Air France–KLM, and Singapore Airlines across 2 browsers.
+                </p>
+              </article>
+            </div>
           </div>
 
-          <div class="arch-bridge" aria-hidden="true">
-            <span class="arch-arrow">HTTPS Verify ⇄</span>
-            <span class="arch-arrow-sub">Only license key + random anonymous deviceId</span>
+          <div class="section-head reveal">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Privacy Architecture</span>
+            <h2 class="section-title">Exact boundary between local and network.</h2>
           </div>
 
-          <div class="arch-box arch-box--server">
-            <span class="arch-box-tag">Pass Verification Only</span>
-            <h3>Minimal License Check</h3>
-            <ul class="arch-list">
-              <li>Your Milestery Annual Pass license key (for Pass holders only)</li>
-              <li>A randomly generated anonymous browser installation ID (<code>deviceId</code>)</li>
-              <li>Used strictly to validate your 12-month term and 2-browser limit</li>
-              <li>Virgin Atlantic free mode makes zero license-check calls without a key</li>
-            </ul>
+          <div class="boundary-grid reveal">
+            <div class="boundary-box boundary-box--local" data-spotlight>
+              <div class="boundary-head">
+                <span class="eyebrow-box eyebrow-box--accent">Stays on your computer</span>
+                <span class="boundary-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.75 2.75 3.9v3.6c0 3.3 2.2 5.95 5.25 6.75 3.05-.8 5.25-3.45 5.25-6.75V3.9L8 1.75Z"/><path d="m5.75 8 1.5 1.5 3-3"/></svg>
+                </span>
+              </div>
+              <h3>Never Leaves Your Chrome Browser</h3>
+              <ul class="boundary-list">
+                <li><span class="check-icon">✓</span><span>Airline login sessions, passwords, OTPs, and browser cookies</span></li>
+                <li><span class="check-icon">✓</span><span>Searched origin/destination pairs, travel dates, and cabin filters</span></li>
+                <li><span class="check-icon">✓</span><span>Award calendar responses, clipboard copies, and CSV exports</span></li>
+              </ul>
+            </div>
+
+            <div class="boundary-divider" aria-hidden="true">
+              <span class="boundary-connector"></span>
+              <span class="boundary-pill">HTTPS Verify ⇄</span>
+              <span class="boundary-connector"></span>
+            </div>
+
+            <div class="boundary-box boundary-box--verify" data-spotlight>
+              <div class="boundary-head">
+                <span class="eyebrow-box">Paid Pass Only</span>
+                <span class="boundary-badge boundary-badge--muted" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.25" y="7" width="9.5" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                </span>
+              </div>
+              <h3>Minimal License Check</h3>
+              <ul class="boundary-list">
+                <li><span class="check-icon">✓</span><span>Your Founder’s Pass license key string</span></li>
+                <li><span class="check-icon">✓</span><span>One random anonymous <code>deviceId</code> for the 2-browser limit</span></li>
+                <li><span class="check-icon">✓</span><span>Zero telemetry, zero ad trackers, zero route logs</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="practices-grid stagger-grid">
+            <div class="practice-item" data-spotlight>
+              <h4>Use Pick Months wisely</h4>
+              <p>On logged-in programs like Qatar, Flying Blue, and Singapore Airlines, scanning 2–4 target months keeps sessions fast and polite.</p>
+            </div>
+            <div class="practice-item" data-spotlight>
+              <h4>Deactivate when switching</h4>
+              <p>Upgrading your laptop? Release the old Chrome browser inside settings before activating the new device.</p>
+            </div>
+            <div class="practice-item" data-spotlight>
+              <h4>Verify at checkout</h4>
+              <p>Always confirm final seat counts, fuel surcharges, and taxes on the airline’s page before transferring points.</p>
+            </div>
+            <div class="practice-item" data-spotlight>
+              <h4>Export to compare</h4>
+              <p>Download clean CSV files to compare Saver dates side by side with friends or across transfer partners.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Best Practices -->
-    <section class="section">
-      <div class="container">
-        <div class="best-practices-card" data-reveal>
-          <span class="kicker">Best Practices</span>
-          <h2>Tips for smooth, fast scanning</h2>
-
-          <div class="best-practices-grid">
-            <div class="best-practice-item">
-              <h4>Use “Pick Months” on logged-in airlines</h4>
-              <p>
-                When scanning logged-in portals like Qatar Airways, targeting 2–4 specific travel months with <em>Pick Months</em> gives you fast results and keeps your airline browser session healthy.
-              </p>
-            </div>
-
-            <div class="best-practice-item">
-              <h4>Self-deactivate before switching laptops</h4>
-              <p>
-                Your Pass supports 2 active Chrome browsers at once. Moving to a new computer? Open the Milestery popup on your older browser and click deactivate to free the slot immediately.
-              </p>
-            </div>
-
-            <div class="best-practice-item">
-              <h4>Confirm final seats at airline checkout</h4>
-              <p>
-                Award inventory moves in real time. Always verify final points, carrier taxes, and fare rules on the airline's checkout page before transferring credit card points.
-              </p>
-            </div>
-
-            <div class="best-practice-item">
-              <h4>Export promising windows to CSV</h4>
-              <p>
-                Once you isolate Saver or Promo dates, export the calendar table to CSV so you can compare return dates and positioning flights offline.
-              </p>
-            </div>
+      <section class="sub-cta-band band--alt band">
+        <div class="rail-frame sub-cta-frame reveal">
+          <div class="sub-cta-copy">
+            <h2 class="section-title" style="font-size: clamp(1.7rem, 2.8vw, 2.3rem)">Test it free on <em>Virgin Atlantic</em> first.</h2>
+            <p>Install in under 30 seconds and run your own local sweep before deciding on a pass.</p>
           </div>
-
-          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
+          <div class="sub-cta-actions">
             <a
-              class="btn"
+              class="btn btn--primary"
               href="https://chromewebstore.google.com/detail/ofcbhdmpniljcdlihoheamonblljdbid"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Install Free on Chrome ↗
+              <span>Install Free on Chrome</span>
+              <svg class="arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 11.5 11.5 4.5m0 0H6m5.5 0V10"/></svg>
             </a>
-            <a class="btn btn-outline" href="../pricing/">View Pass Pricing</a>
+            <a class="btn btn--secondary" href="/faq/">Read Privacy FAQ</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+  <div class="rail-frame footer-frame">
+    <div class="footer-colophon">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="brand" href="/">
+            <span>Milestery</span>
+          </a>
+          <p>
+            Local-first Saver award calendar scanner for desktop Google Chrome. Built for calm, accurate award travel planning.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/airlines/">Airlines</a></li>
+              <li><a href="/how-it-works/">How It Works</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/faq/">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal &amp; Support</h4>
+            <ul>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/refund">Refund Policy</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-links">
-        <a href="../">Home</a>
-        <a href="../airlines/">Airlines</a>
-        <a href="../how-it-works/">How It Works</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="../faq/">FAQ</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms &amp; Conditions</a>
-        <a href="/refund">Refund Policy</a>
-        <a href="/contact">Contact Us</a>
-      </div>
-      <div class="footer-legal">
-        <strong>Milestery</strong> is an independent browser software tool operated by <strong>Meet Devmurari</strong>.<br />
-        Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support: <a href="mailto:hello@milestery.com">hello@milestery.com</a>.<br />
-        Disclaimer: Milestery is a standalone software utility and is not affiliated with, endorsed by, or partnered with any airline. We do not sell flight tickets or operate as a travel agency.
+      <div class="footer-bottom">
+        <p>
+          Milestery is an independent browser software tool operated by Meet Devmurari. Address: Mayur Bhuvan, Dhrangadhra, Gujarat, 363310, India · Support:
+          <a href="mailto:hello@milestery.com">hello@milestery.com</a>.
+        </p>
+        <p>
+          Not affiliated with, endorsed by, or sponsored by Virgin Atlantic, Qatar Airways, Qantas, Emirates, Air France, KLM, Singapore Airlines, or any frequent flyer program. We do not sell flight tickets or operate as a travel agency. All sample flight figures shown on this site are illustrative previews.
+        </p>
       </div>
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <script src="../main.js" defer></script>
-</body>
+  </body>
 </html>
